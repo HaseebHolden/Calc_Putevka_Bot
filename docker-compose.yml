@@ -1,0 +1,28 @@
+services:
+  bot:
+    build: .
+    container_name: putevka-bot
+    env_file:
+      - .env
+    environment:
+      DB_BACKEND: sqlite
+      DB_PATH: /app/data/putevka.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # Опция для продакшена: PostgreSQL вместо SQLite.
+  # Не забудьте поменять DB_BACKEND=postgres и DATABASE_URL в .env
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: putevka-db
+  #   environment:
+  #     POSTGRES_USER: putevka
+  #     POSTGRES_PASSWORD: putevka
+  #     POSTGRES_DB: putevka
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   restart: unless-stopped
+  #
+  # volumes:
+  #   pgdata:
